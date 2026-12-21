@@ -231,7 +231,7 @@
         <div class="eyebrow" data-i18n="eyebrow">AUTOMOTIVE DESIGN GRADE · CMF &amp; SHOWROOM AI</div>
         <h1 data-i18n="heroTitle">一张路边实拍图，把爱车变成真实改色膜提案与豪华展厅大片</h1>
         <p class="hero-sub" data-i18n="heroSub">
-          专为贴膜改装店、精品二手车商与准备改色的车主打造。由汽车设计师把控 A 面腰线反射、漆面/缎面 CMF 质感与影棚柔光箱光影——高保真锁定原车轮廓与细节，约 10 分钟交付成片，帮门店现场签单、帮车主避开 ¥5,000 盲贴翻车。
+          专为贴膜改装店、精品二手车商与准备改色的车主打造。由汽车设计师把控 A 面腰线反射、漆面/缎面 CMF 质感与影棚柔光箱光影——力求高保真保留原车轮廓与细节，约 10 分钟交付预览参考图，辅助门店更直观沟通配色方案、帮助车主施工前看清整车观感。
         </p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#order" data-i18n="ctaPrimary">免费测 2 张你的实车图（门店专享）</a>
@@ -239,7 +239,7 @@
         </div>
 
         <div class="trust-strip">
-          <div class="metric"><strong>1:1 Lock</strong><span data-i18n="m1">高保真保留原车轮廓、灯组与视角</span></div>
+          <div class="metric"><strong>High Fidelity</strong><span data-i18n="m1">高保真保留原车轮廓、灯组与视角</span></div>
           <div class="metric"><strong>CMF Lab</strong><span data-i18n="m2">清漆 / 缎面 / 哑光 / 液态金属物理反光调校</span></div>
           <div class="metric"><strong>2-in-1</strong><span data-i18n="m3">实车改色预览 + 豪华展厅影棚精修合一</span></div>
           <div class="metric"><strong>~10 min</strong><span data-i18n="m4">设计师核验交付 · 自助版按需求进度开放</span></div>
@@ -548,11 +548,26 @@
 
     document.getElementById('copyEmailBtn').addEventListener('click', () => {
       const btn = document.getElementById('copyEmailBtn');
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText('weinx001@gmail.com').then(() => {
-          btn.textContent = currentLang === 'en' ? 'Copied: weinx001@gmail.com' : '已复制 weinx001@gmail.com';
-          setTimeout(() => { btn.textContent = currentLang === 'en' ? I18N.en.copyEmailBtn : zhCache.copyEmailBtn; }, 2000);
-        }).catch(() => {});
+      const email = 'weinx001@gmail.com';
+      const showCopied = () => {
+        btn.textContent = currentLang === 'en' ? 'Copied: ' + email : '已复制 ' + email;
+        setTimeout(() => { btn.textContent = currentLang === 'en' ? I18N.en.copyEmailBtn : zhCache.copyEmailBtn; }, 2000);
+      };
+      const showFallback = () => {
+        btn.textContent = currentLang === 'en' ? 'Copy manually: ' + email : '请手动复制：' + email;
+        setTimeout(() => { btn.textContent = currentLang === 'en' ? I18N.en.copyEmailBtn : zhCache.copyEmailBtn; }, 3500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(showCopied).catch(showFallback);
+      } else {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          ok ? showCopied() : showFallback();
+        } catch (_) { showFallback(); }
       }
     });
 
