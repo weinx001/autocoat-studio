@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>AutoCoat Studio 车影魔镜 — AI Automotive Wrap Visualizer & Showroom Photo Studio</title>
-  <meta name="description" content="Turn raw phone car snapshots into realistic vinyl wrap previews and architectural dealership showroom photos in ~10 minutes. Built by automotive engineers & AI visual specialists." />
+  <title>AutoCoat Studio — AI Car Wrap Previews &amp; Dealership Photo Studio</title>
+  <meta name="description" content="Turn raw parking-lot car photos into realistic vinyl wrap visual previews and clean architectural dealership showroom photos. Same-day turnaround." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AutoCoat Studio — AI Car Wrap Previews &amp; Dealership Photo Studio" />
+  <meta property="og:description" content="Drag the interactive before/after slider: 1 raw street photo transformed into Liquid Metallic Silver, Satin Olive Green + bronze wheels, and an architectural showroom studio." />
+  <meta property="og:image" content="https://weinx001.github.io/autocoat-studio/og-card.jpg" />
+  <meta property="og:url" content="https://weinx001.github.io/autocoat-studio/?lang=en" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AutoCoat Studio — AI Car Wrap &amp; Showroom Studio" />
+  <meta name="twitter:description" content="Interactive before/after vehicle wrap previews &amp; dealership studio relighting from a single phone snapshot." />
+  <meta name="twitter:image" content="https://weinx001.github.io/autocoat-studio/og-card.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E04F26'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='monospace' font-size='28' font-weight='800'%3EAC%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #090A0C;
@@ -19,7 +29,7 @@
       --gold: #C8A96B;
       --ok: #29B875;
       --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Inter", sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
@@ -30,40 +40,39 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.55;
-    }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
     /* Header */
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(9,10,12,0.84);
+      background: rgba(9,10,12,0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .nav {
-      height: 68px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand {
-      display: flex; align-items: center; gap: 12px;
-      font-weight: 700; letter-spacing: 0.02em; font-size: 15px;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; letter-spacing: 0.02em; font-size: 15px; white-space: nowrap;
     }
     .brand-mark {
-      width: 28px; height: 28px; border-radius: 6px;
+      width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--accent), #FF7A45);
       display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 800; color: #fff;
     }
     .brand small { color: var(--muted); font-weight: 500; font-size: 12px; margin-left: 4px; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .lang-btn {
       background: var(--panel-2); border: 1px solid var(--line); color: var(--ink);
-      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-family: var(--mono); cursor: pointer;
+      padding: 7px 11px; border-radius: 8px; font-size: 12px; font-family: var(--mono); cursor: pointer;
     }
     .lang-btn:hover { border-color: var(--line-strong); }
     .btn {
@@ -78,7 +87,7 @@
     .btn-ghost:hover { border-color: var(--line-strong); }
 
     /* Hero */
-    .hero { padding: 56px 0 42px; }
+    .hero { padding: 48px 0 42px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
@@ -87,19 +96,19 @@
       margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(32px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.025em;
+      font-size: clamp(30px, 4.8vw, 54px); line-height: 1.09; letter-spacing: -0.025em;
       font-weight: 800; max-width: 900px; margin-bottom: 16px;
     }
     .hero-sub {
-      font-size: clamp(15px, 1.8vw, 18px); color: var(--muted); max-width: 720px; margin-bottom: 28px;
+      font-size: clamp(15px, 1.8vw, 18px); color: var(--muted); max-width: 720px; margin-bottom: 26px;
     }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 36px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 32px; }
     .trust-strip {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-      border-top: 1px solid var(--line); padding-top: 20px; margin-bottom: 40px;
+      border-top: 1px solid var(--line); padding-top: 20px; margin-bottom: 36px;
     }
     .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-    .metric strong { display: block; font-size: 20px; font-family: var(--mono); color: var(--ink); }
+    .metric strong { display: block; font-size: 19px; font-family: var(--mono); color: var(--ink); }
     .metric span { font-size: 12px; color: var(--muted); }
 
     /* Interactive Before/After Studio Stage */
@@ -108,29 +117,31 @@
       overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,0.65);
     }
     .stage-top {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--panel-2);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--panel-2);
     }
     .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .mode-tab {
       background: transparent; border: 1px solid var(--line); color: var(--muted);
-      padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 8px;
     }
     .mode-tab .swatch {
-      width: 12px; height: 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4);
+      width: 12px; height: 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); flex-shrink: 0;
     }
     .mode-tab.active {
       background: var(--accent-soft); border-color: var(--accent); color: var(--ink);
     }
     .stage-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
+    .compare-panel { position: relative; }
     .compare-box {
       position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 660px;
       background: #060708; overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize;
     }
     .compare-box img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+      transition: opacity 0.14s ease;
     }
     .after-layer {
       position: absolute; inset: 0; clip-path: inset(0 0 0 50%);
@@ -144,24 +155,24 @@
       width: 44px; height: 44px; border-radius: 999px;
       background: rgba(9,10,12,0.88); border: 2px solid #fff;
       display: grid; place-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.6); pointer-events: none;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.6); cursor: ew-resize; touch-action: none;
     }
     .badge-corner {
-      position: absolute; top: 16px; padding: 6px 11px; border-radius: 7px;
-      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-      background: rgba(9,10,12,0.78); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);
-      pointer-events: none; max-width: calc(50% - 22px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      position: absolute; top: 14px; padding: 5px 10px; border-radius: 7px;
+      font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+      background: rgba(9,10,12,0.80); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+      pointer-events: none; max-width: calc(48% - 14px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .badge-left { left: 16px; color: var(--muted); }
-    .badge-right { right: 16px; color: #fff; border-color: var(--accent); }
+    .badge-left { left: 14px; color: var(--muted); }
+    .badge-right { right: 14px; color: #fff; border-color: var(--accent); }
     .stage-foot {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
+      padding: 14px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
     }
 
     /* Sections */
-    section { padding: 68px 0; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
-    .sec-head { margin-bottom: 32px; }
+    section { padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 76px; }
+    .sec-head { margin-bottom: 28px; }
     .sec-head h2 { font-size: clamp(24px, 3.2vw, 36px); letter-spacing: -0.02em; margin-bottom: 8px; }
     .sec-head p { color: var(--muted); max-width: 680px; }
 
@@ -187,12 +198,16 @@
     /* Sample Request / Order Box */
     .cta-box {
       background: linear-gradient(135deg, #151820, #101216);
-      border: 1px solid var(--line-strong); border-radius: 18px; padding: 36px;
+      border: 1px solid var(--line-strong); border-radius: 18px; padding: 34px;
       display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center;
     }
     .checklist-mini { font-family: var(--mono); font-size: 12px; color: var(--muted); display: grid; gap: 10px; }
     .checklist-mini div { padding: 12px 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 10px; }
     .checklist-mini strong { color: var(--ink); display: block; margin-bottom: 3px; }
+    .locale-note {
+      margin-top: 14px; padding: 10px 12px; border-radius: 9px; font-size: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--line); color: var(--muted);
+    }
 
     footer {
       border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--muted); font-size: 13px;
@@ -204,10 +219,21 @@
       .grid-3 { grid-template-columns: 1fr; }
       .cta-box { grid-template-columns: 1fr; padding: 24px; }
     }
-    @media (max-width: 520px) {
-      .nav { height: auto; padding: 12px 0; flex-wrap: wrap; }
-      .trust-strip { grid-template-columns: 1fr; }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .nav { height: 58px; }
       .brand small { display: none; }
+      .nav-actions .btn { padding: 7px 11px; font-size: 12px; }
+      .trust-strip { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .metric { padding: 11px 12px; }
+      .metric strong { font-size: 16px; }
+      .stage-top { padding: 10px 12px; }
+      .mode-tabs { gap: 6px; }
+      .mode-tab { padding: 6px 10px; font-size: 12px; }
+      .stage-meta { display: none; }
+      .badge-corner { top: 10px; padding: 4px 8px; font-size: 10px; }
+      .badge-left { left: 10px; }
+      .badge-right { right: 10px; }
     }
   </style>
 </head>
@@ -216,11 +242,11 @@
     <div class="wrap nav">
       <div class="brand">
         <div class="brand-mark">AC</div>
-        <span>AutoCoat Studio <small data-i18n="brandSub">车影魔镜</small></span>
+        <span>AutoCoat Studio <small data-i18n="brandSub">AI Wrap &amp; Showroom</small></span>
       </div>
       <div class="nav-actions">
-        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
-        <a class="btn btn-primary" href="#pricing" data-i18n="navCta">获取实车样图 / 报价</a>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">中文</button>
+        <a class="btn btn-primary" href="#order" data-i18n="navCta">2 Free Samples</a>
       </div>
     </div>
   </header>
@@ -229,166 +255,171 @@
     <section class="hero" style="border-top:none;">
       <div class="wrap">
         <div class="eyebrow" data-i18n="eyebrow">AUTOMOTIVE VISUAL LAB · WRAP &amp; SHOWROOM AI</div>
-        <h1 data-i18n="heroTitle">一张路边实拍图，把爱车变成真实改色膜提案与豪华展厅大片</h1>
+        <h1 data-i18n="heroTitle">Turn Any Raw Street Car Photo Into Realistic Wrap Previews &amp; Showroom Shots</h1>
         <p class="hero-sub" data-i18n="heroSub">
-          专为贴膜改装店、精品二手车商与准备改色的车主打造。由汽车工程与 AI 视觉品控团队逐张核验车身反光、漆面/缎面质感与影棚柔光箱光影——力求高保真保留原车轮廓与细节，约 10 分钟交付预览参考图，辅助门店更直观沟通配色方案、帮助车主施工前看清整车观感。
+          Built for independent wrap shops, used-car dealers, Turo hosts &amp; car owners. Powered by an automotive-grade AI visual workflow with multi-stage automated QA for natural body-line speculars, satin/metallic finish fidelity, and clean architectural studio relighting — same-day turnaround.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#order" data-i18n="ctaPrimary">免费测 2 张你的实车图（门店专享）</a>
-          <a class="btn btn-ghost" href="#pricing" data-i18n="ctaSecondary">查看车主体验包 &amp; 门店月卡</a>
+          <a class="btn btn-primary" href="#order" data-i18n="ctaPrimary">Try 2 Free Samples on Your Car</a>
+          <a class="btn btn-ghost" href="#pricing" data-i18n="ctaSecondary">View Pricing Plans</a>
         </div>
 
         <div class="trust-strip">
-          <div class="metric"><strong>High Fidelity</strong><span data-i18n="m1">高保真保留原车轮廓、灯组与视角</span></div>
-          <div class="metric"><strong>CMF Lab</strong><span data-i18n="m2">清漆 / 缎面 / 哑光 / 液态金属物理反光调校</span></div>
-          <div class="metric"><strong>2-in-1</strong><span data-i18n="m3">实车改色预览 + 豪华展厅影棚精修合一</span></div>
-          <div class="metric"><strong>~10 min</strong><span data-i18n="m4">人工视觉核验交付 · 自助版按需求进度开放</span></div>
+          <div class="metric"><strong>High Fidelity</strong><span data-i18n="m1">Preserves vehicle silhouette, glass &amp; trim</span></div>
+          <div class="metric"><strong>CMF Tuned</strong><span data-i18n="m2">Gloss, satin, matte &amp; liquid-metal finishes</span></div>
+          <div class="metric"><strong>2-in-1</strong><span data-i18n="m3">Wrap Visualizer + Dealership Photo Studio</span></div>
+          <div class="metric"><strong data-i18n="m4Val">Same-Day</strong><span data-i18n="m4">2–4 hr business-hours QA delivery</span></div>
         </div>
 
         <!-- Interactive Before/After Slider -->
         <div class="stage-card" id="demo">
           <div class="stage-top">
-            <div class="mode-tabs" role="tablist" aria-label="Render mode">
-              <button class="mode-tab active" data-mode="silver" type="button" role="tab" aria-selected="true" aria-controls="compareBox">
+            <div class="mode-tabs" role="tablist" aria-label="Preview style">
+              <button class="mode-tab active" id="tab-silver" data-mode="silver" type="button" role="tab" aria-selected="true" aria-controls="comparePanel">
                 <span class="swatch" style="background:linear-gradient(135deg,#e5e9ef,#7c8594)"></span>
-                <span data-i18n="tabSilver">液态金属 GT 银改色</span>
+                <span data-i18n="tabSilver">Liquid Metallic Silver</span>
               </button>
-              <button class="mode-tab" data-mode="green" type="button" role="tab" aria-selected="false" aria-controls="compareBox">
+              <button class="mode-tab" id="tab-green" data-mode="green" type="button" role="tab" aria-selected="false" aria-controls="comparePanel">
                 <span class="swatch" style="background:linear-gradient(135deg,#3e513c,#1e2a1d)"></span>
-                <span data-i18n="tabGreen">缎面军绿 + 锻造青铜轮毂</span>
+                <span data-i18n="tabGreen">Satin Olive + Bronze Wheels</span>
               </button>
-              <button class="mode-tab" data-mode="studio" type="button" role="tab" aria-selected="false" aria-controls="compareBox">
+              <button class="mode-tab" id="tab-studio" data-mode="studio" type="button" role="tab" aria-selected="false" aria-controls="comparePanel">
                 <span class="swatch" style="background:linear-gradient(135deg,#f8f9fa,#aeb5be)"></span>
-                <span data-i18n="tabStudio">二手车展厅影棚精修（原白车）</span>
+                <span data-i18n="tabStudio">Dealer Studio (Stock White)</span>
               </button>
             </div>
-            <div class="stage-meta" data-i18n="dragHint">← 左右拖动滑块（或按方向键）对比原车与精修 →</div>
+            <div class="stage-meta" data-i18n="dragHint">← Drag handle (or use Arrow keys) to compare →</div>
           </div>
 
-          <div class="compare-box" id="compareBox" role="slider" tabindex="0" aria-label="Before and after vehicle comparison slider" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
-            <img id="beforeImg" src="assets/00_before_street.jpg" alt="Original raw street snapshot of white Tesla Model 3" />
-            <div class="after-layer" id="afterLayer">
-              <img id="afterImg" src="assets/01_wrap_liquid_silver.jpg" alt="Liquid Metallic GT Silver vinyl wrap preview" />
+          <div class="compare-panel" id="comparePanel" role="tabpanel" aria-labelledby="tab-silver">
+            <div class="compare-box" id="compareBox">
+              <img id="beforeImg" src="assets/00_before_street.jpg" alt="Original raw street snapshot of pearl white Tesla Model 3" />
+              <div class="after-layer" id="afterLayer">
+                <img id="afterImg" src="assets/01_wrap_liquid_silver.jpg" alt="AI preview: Liquid Metallic GT Silver vinyl wrap" />
+              </div>
+              <div class="divider" id="divider"></div>
+              <div class="handle" id="handle" role="slider" tabindex="0" aria-label="Before and after comparison position" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">⇄</div>
+              <div class="badge-corner badge-left" data-i18n="badgeBefore">BEFORE · Raw Lot Photo</div>
+              <div class="badge-corner badge-right" id="badgeAfter" aria-live="polite">AFTER · Liquid Silver</div>
             </div>
-            <div class="divider" id="divider"></div>
-            <div class="handle" id="handle" aria-hidden="true">⇄</div>
-            <div class="badge-corner badge-left" data-i18n="badgeBefore">BEFORE · 手机路边原图</div>
-            <div class="badge-corner badge-right" id="badgeAfter" aria-live="polite">AFTER · 液态金属 GT 银</div>
           </div>
 
           <div class="stage-foot">
-            <span id="stageCaption" aria-live="polite" data-i18n="capSilver">AI 视觉预览样本：2025 Tesla Model 3 路边抓拍 → 液态金属 GT 银改色膜风格，高保真保留原车轮廓、玻璃、车灯与停车位环境（实车施工颜色受光线与批次影响，以实物膜为准）。</span>
-            <span style="font-family:var(--mono);color:var(--gold);">AI PREVIEW · AUTOCOAT v1.0</span>
+            <span id="stageCaption" aria-live="polite" data-i18n="capSilver">AI visual preview: 2025 Tesla Model 3 raw parking-lot snapshot → Liquid Metallic GT Silver wrap style. Preserves silhouette, glass, headlights &amp; lot context (visual reference only; actual film color varies under real lighting).</span>
+            <span style="font-family:var(--mono);color:var(--gold);">AI PREVIEW · AUTOCOAT v1.1</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Who Makes Money With This -->
+    <!-- Use Cases -->
     <section>
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-i18n="whoTitle">面向商业沟通与选色决策的汽车视觉辅助工具</h2>
-          <p data-i18n="whoSub">市面上不少工具将「二手车影棚换景」与「贴膜改色预览」拆分售卖；AutoCoat Studio 将两类高频视觉预览整合为一套轻量工作流。</p>
+          <h2 data-i18n="whoTitle">Practical Commercial Visual Workflow for Wrap Shops, Dealers &amp; Owners</h2>
+          <p data-i18n="whoSub">Instead of paying separately for a dealership background tool and a wrap preview tool, AutoCoat Studio combines both workflows in one streamlined service.</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <span class="tag-pill" data-i18n="use1Tag">贴膜 / 改装门店</span>
-            <h3 data-i18n="use1Title">减少客户「想象不出效果」的犹豫</h3>
-            <p style="color:var(--muted);font-size:14px;" data-i18n="use1Body">客户进店纠结颜色？现场拍一张他的实车，约 10 分钟生成 6–8 套常见改色膜风格预览图（可加门店 Logo 水印），辅助客户更直观地确定施工配色。</p>
+            <span class="tag-pill" data-i18n="use1Tag">WRAP &amp; PPF SHOPS</span>
+            <h3 data-i18n="use1Title">Help Clients Choose Colors Faster</h3>
+            <p style="color:var(--muted);font-size:14px;" data-i18n="use1Body">Send a daylight phone snapshot of a customer's car and receive 6–8 realistic gloss, satin, or metallic wrap previews with optional shop watermark — reducing swatch-book hesitation during quotes.</p>
           </div>
           <div class="card">
-            <span class="tag-pill" data-i18n="use2Tag">精品二手车商 / Turo 车主</span>
-            <h3 data-i18n="use2Title">路边杂乱背景替换为统一展厅视觉</h3>
-            <p style="color:var(--muted);font-size:14px;" data-i18n="use2Body">无需自建高成本实体摄影棚。把露天收车现场照片置入极简建筑感展厅并重打环境光与接触阴影，帮助车源展示更整洁统一。</p>
+            <span class="tag-pill" data-i18n="use2Tag">USED CAR DEALERS &amp; TURO</span>
+            <h3 data-i18n="use2Title">Upgrade Outdoor Lots Into Clean Showrooms</h3>
+            <p style="color:var(--muted);font-size:14px;" data-i18n="use2Body">Skip the physical photo booth. Place outdoor inventory snapshots into a minimalist architectural concrete studio with overhead LED reflections and realistic floor shadows.</p>
           </div>
           <div class="card">
-            <span class="tag-pill" data-i18n="use3Tag">准备改色的个人车主</span>
-            <h3 data-i18n="use3Title">施工前先看整车视觉参考</h3>
-            <p style="color:var(--muted);font-size:14px;" data-i18n="use3Body">色卡面积小、难以想象整车观感？上传你的实车照，一次性对比 6–8 种热门颜色（液态金属银、纳多灰、缎面军绿、午夜紫及轮毂/卡钳配色参考）后再决定施工方案。</p>
+            <span class="tag-pill" data-i18n="use3Tag">CAR OWNERS</span>
+            <h3 data-i18n="use3Title">See Full-Car Finishes Before Booking a Wrap</h3>
+            <p style="color:var(--muted);font-size:14px;" data-i18n="use3Body">Stop guessing from a tiny swatch sample. Compare 6–8 popular wrap finishes (Liquid Metallic Silver, Nardo Grey, Satin Olive, Midnight Purple) plus optional wheel &amp; caliper previews on your own car first.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pricing -->
+    <!-- Pricing (Strict Single-Currency Per Locale) -->
     <section id="pricing">
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-i18n="priceTitle">透明商用定价（人民币 / 美元双通道）</h2>
-          <p data-i18n="priceSub">首阶段提供人工视觉终审 + AI 极速交付，不满意免费重调；门店客户可先免费试测 2 张自己的在售/客户实车图。</p>
+          <h2 data-i18n="priceTitle">Transparent Pricing — Pay Per Car or Monthly Shop Credits</h2>
+          <p data-i18n="priceSub">Multi-stage QA-verified delivery (1 free revision if any surface artifact occurs). Shops &amp; dealers get 2 free sample renders on their own vehicle before subscribing.</p>
         </div>
         <div class="grid-3">
           <div class="card">
-            <span class="tag-pill" data-i18n="p1Tag">个人车主首选</span>
-            <h3 data-i18n="p1Name">单车 6–8 色改色预览包</h3>
-            <div class="price" data-i18n="p1Price">¥29.9 <small>/ 台（海外 $9.99）</small></div>
+            <span class="tag-pill" data-i18n="p1Tag">CAR OWNERS</span>
+            <h3 data-i18n="p1Name">6–8 Wrap Preview Pack</h3>
+            <div class="price" data-i18n="p1Price">$14.99 <small>/ car</small></div>
             <ul class="ul">
-              <li data-i18n="p1f1">基于你的 1 张原车实拍，生成 6–8 套指定色卡效果图</li>
-              <li data-i18n="p1f2">支持清漆/哑光/缎面/液态金属/电镀质感</li>
-              <li data-i18n="p1f3">可选配轮毂样式与刹车卡钳配色预览</li>
-              <li data-i18n="p1f4">高清无水印原图，约 10 分钟人工核验交付</li>
+              <li data-i18n="p1f1">6–8 AI wrap previews on your exact car photo</li>
+              <li data-i18n="p1f2">Gloss, satin, matte, metallic &amp; chrome-style finishes</li>
+              <li data-i18n="p1f3">Optional forged wheel &amp; brake caliper color previews</li>
+              <li data-i18n="p1f4">High-res unwatermarked images · same-day delivery (2–4 hrs business hours)</li>
             </ul>
-            <a class="btn btn-ghost" href="#order" data-i18n="p1Btn">立即预约单车包</a>
+            <a class="btn btn-ghost" href="#order" data-i18n="p1Btn">Order Owner Pack</a>
           </div>
 
           <div class="card featured">
-            <span class="tag-pill" style="background:var(--accent);color:#fff;border-color:transparent;" data-i18n="p2Tag">推荐方案 · 门店商用版</span>
-            <h3 data-i18n="p2Name">贴膜店 / 二手车商月卡</h3>
-            <div class="price" data-i18n="p2Price">¥499 <small>/ 月（海外 $39/mo）</small></div>
+            <span class="tag-pill" style="background:var(--accent);color:#fff;border-color:transparent;" data-i18n="p2Tag">RECOMMENDED · SHOPS &amp; DEALERS</span>
+            <h3 data-i18n="p2Name">Shop Starter Monthly</h3>
+            <div class="price" data-i18n="p2Price">$49 <small>/ month</small></div>
             <ul class="ul">
-              <li data-i18n="p2f1">每月 100 张商用精修额度（改色 + 影棚通用）</li>
-              <li data-i18n="p2f2">支持叠加门店专属 Logo 与联系方式提案页</li>
-              <li data-i18n="p2f3">覆盖常见主流清漆/缎面/哑光/金属改色风格参考</li>
-              <li data-i18n="p2f4">优先通道交付 · 后续自助 Web 端上线后优先开放试用</li>
+              <li data-i18n="p2f1">40 commercial renders/mo (Wraps + Showroom Studio)</li>
+              <li data-i18n="p2f2">Optional shop logo watermark &amp; clean proposal layout</li>
+              <li data-i18n="p2f3">Wide finish library (gloss, satin, matte &amp; liquid-metal styles)</li>
+              <li data-i18n="p2f4">Priority same-day queue + early access to upcoming self-serve portal</li>
             </ul>
-            <a class="btn btn-primary" href="#order" data-i18n="p2Btn">免费试测 2 张门店实车</a>
+            <a class="btn btn-primary" href="#order" data-i18n="p2Btn">Try 2 Free Shop Samples</a>
           </div>
 
           <div class="card">
-            <span class="tag-pill" data-i18n="p3Tag">车商批量 / 跨境电商</span>
-            <h3 data-i18n="p3Name">高配商业版 / 定制工作流</h3>
-            <div class="price" data-i18n="p3Price">¥999 <small>/ 月（海外 $79/mo）</small></div>
+            <span class="tag-pill" data-i18n="p3Tag">HIGH-VOLUME LOTS &amp; STUDIOS</span>
+            <h3 data-i18n="p3Name">Dealer Pro Monthly</h3>
+            <div class="price" data-i18n="p3Price">$99 <small>/ month</small></div>
             <ul class="ul">
-              <li data-i18n="p3f1">每月 300+ 张批量展厅影棚换景 + 车牌遮挡</li>
-              <li data-i18n="p3f2">支持全套多角度统一色号与灯箱棚背景</li>
-              <li data-i18n="p3f3">轮毂/包围/车品电商详情页场景图定制</li>
-              <li data-i18n="p3f4">一对一专属视觉调校与批量处理支持</li>
+              <li data-i18n="p3f1">100 commercial renders/mo (Dealership Studio + Wraps)</li>
+              <li data-i18n="p3f2">Consistent architectural studio style across inventory batches</li>
+              <li data-i18n="p3f3">Aftermarket wheel, bodykit &amp; e-commerce showcase previews</li>
+              <li data-i18n="p3f4">Dedicated priority turnaround &amp; custom prompt calibration</li>
             </ul>
-            <a class="btn btn-ghost" href="#order" data-i18n="p3Btn">联系开通商业版</a>
+            <a class="btn btn-ghost" href="#order" data-i18n="p3Btn">Request Pro Trial</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Order / Free 2-Photo Shop Sample CTA -->
+    <!-- Sample Request / Order Box -->
     <section id="order">
       <div class="wrap">
         <div class="cta-box">
           <div>
-            <div class="eyebrow" data-i18n="orderEyebrow">FREE SAMPLE PROOF · 先看样图再决定</div>
-            <h2 style="font-size:clamp(24px,3vw,34px);margin-bottom:12px;" data-i18n="orderTitle">发来 1 张你的实车原图，先看 2 张免费样图</h2>
-            <p style="color:var(--muted);margin-bottom:22px;" data-i18n="orderSub">
-              贴膜店/二手车商发任意 1 张客户车或库存车实拍图，我们免费回传 2 张 AI 实车预览样图（1 张指定改色风格 + 1 张展厅影棚换景），确认效果符合门店标准再考虑月卡。
+            <div class="eyebrow" data-i18n="orderEyebrow">FREE SAMPLE PROOF · JUDGE ON YOUR OWN VEHICLE</div>
+            <h2 style="font-size:clamp(24px,3vw,34px);margin-bottom:12px;" data-i18n="orderTitle">Send 1 Photo of Your Car — Get 2 Commercial Previews Free</h2>
+            <p style="color:var(--muted);margin-bottom:20px;" data-i18n="orderSub">
+              Wrap shops &amp; dealers: send 1 clear daylight photo of any vehicle in your shop or lot. We return 2 AI visual previews (wrap finish or dealership studio swap) within 2–4 business hours so you can inspect the realism before paying a cent.
             </p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a class="btn btn-primary" href="mailto:weinx001@gmail.com?subject=AutoCoat%20Studio%20-%20Free%202-Render%20Car%20Sample&body=Hi%20AutoCoat%20Studio%2C%0A%0A1.%20Car%20Model%3A%20%0A2.%20Wrap%20Color%20%2F%20Studio%20Style%20Wanted%3A%20%0A3.%20Shop%20Name%20(optional)%3A%20%0A(Attach%201%20clear%20daylight%20photo%20of%20your%20car)" data-i18n="orderMailBtn">邮件发送实车图（国际/全球）</a>
-              <button class="btn btn-ghost" id="copyEmailBtn" type="button" data-i18n="copyEmailBtn">复制邮箱 weinx001@gmail.com</button>
-              <a class="btn btn-ghost" href="https://x.com/BKnightWeiX" target="_blank" rel="noopener noreferrer" data-i18n="orderXBtn">X / Twitter 私信 @BKnightWeiX</a>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+              <a class="btn btn-primary" id="mailtoLink" href="mailto:weinx001@gmail.com?subject=AutoCoat%20Studio%20-%202%20Free%20Car%20Preview%20Samples&body=Hi%20AutoCoat%20Studio%2C%0A%0A1.%20Car%20Model%3A%20%0A2.%20Wrap%20Colors%20or%20Studio%20Style%20Wanted%3A%20%0A3.%20Shop%20Name%20(optional)%3A%20%0A(Please%20attach%201%20clear%20daylight%20photo%20of%20your%20car)" data-i18n="orderMailBtn">Email Your Car Photo</a>
+              <button class="btn btn-ghost" id="copyEmailBtn" type="button" data-i18n="copyEmailBtn">Copy weinx001@gmail.com</button>
+              <a class="btn btn-ghost" href="https://x.com/BKnightWeiX" target="_blank" rel="noopener noreferrer" data-i18n="orderXBtn">DM on X @BKnightWeiX</a>
+            </div>
+            <div class="locale-note" data-i18n="localeNote">
+              Payments accepted via card / invoice (USD) once you approve your free sample renders. Self-serve instant web checkout rolling out next.
             </div>
           </div>
           <div class="checklist-mini">
             <div>
-              <strong data-i18n="step1T">01 · 发送 1 张手机实拍图</strong>
-              <span data-i18n="step1D">前 45° 或侧后 45° 最佳，普通停车场/路边直拍即可，无需修图。</span>
+              <strong data-i18n="step1T">01 · Send 1 Raw Daylight Snapshot</strong>
+              <span data-i18n="step1D">Front 3/4 or rear 3/4 phone photo in any driveway or parking lot works cleanly.</span>
             </div>
             <div>
-              <strong data-i18n="step2T">02 · 指定色号或影棚风格</strong>
-              <span data-i18n="step2D">例：液态金属银 / 缎面军绿 / 纳多灰 / 保时捷风极简白棚 / 换轮毂卡钳。</span>
+              <strong data-i18n="step2T">02 · Pick Your Finishes or Studio</strong>
+              <span data-i18n="step2D">e.g. Liquid Metallic Silver, Satin Olive Green, Nardo Grey, or Architectural Concrete Studio.</span>
             </div>
             <div>
-              <strong data-i18n="step3T">03 · 约 10 分钟拿到商业预览图</strong>
-              <span data-i18n="step3D">经视觉品控核验光影与原车轮廓一致性后发回高清成品（AI 预览图仅供参考，实际膜色以实物色卡与施工环境光为准）。</span>
+              <strong data-i18n="step3T">03 · Same-Day Verified Delivery</strong>
+              <span data-i18n="step3D">Multi-stage QA checks silhouette &amp; surface reflections (typically 2–4 hrs business hours; AI preview for visual reference only).</span>
             </div>
           </div>
         </div>
@@ -400,10 +431,10 @@
     <div class="wrap foot-row">
       <div>
         <div>© 2026 AutoCoat Studio · OPCompany Automotive Visual Lab</div>
-        <div style="font-size:11px;margin-top:4px;opacity:.75;" data-i18n="disclaimer">免责声明：本站所有样图与交付成品均为 AI 视觉预览参考，实际贴膜颜色与光泽受物理批次及环境光线影响；独立第三方服务，与任何汽车或改色膜品牌无隶属/授权关系。</div>
+        <div style="font-size:11px;margin-top:4px;opacity:.75;" data-i18n="disclaimer">Disclaimer: All showcase and delivered renders are AI-generated visual previews for color and presentation reference only; actual physical wrap film appearance varies by manufacturer batch and lighting. AutoCoat Studio is an independent service unaffiliated with any vehicle or vinyl film brand.</div>
       </div>
       <div style="display:flex;gap:18px;">
-        <a href="https://weinx001.github.io/autoscale-studio/" target="_blank" rel="noopener noreferrer" data-i18n="footTool">AutoScale 车尺蓝图工具 ↗</a>
+        <a href="https://weinx001.github.io/autoscale-studio/" target="_blank" rel="noopener noreferrer" data-i18n="footTool">AutoScale Blueprint Tool ↗</a>
         <a href="mailto:weinx001@gmail.com">weinx001@gmail.com</a>
       </div>
     </div>
@@ -413,113 +444,204 @@
     const MODES = {
       silver: {
         img: 'assets/01_wrap_liquid_silver.jpg',
+        badgeEn: 'AFTER · Liquid Silver',
         badgeZh: 'AFTER · 液态金属 GT 银',
-        badgeEn: 'AFTER · Liquid Metallic GT Silver',
-        capZh: 'AI 视觉预览样本：2025 Tesla Model 3 路边抓拍 → 液态金属 GT 银改色膜风格，高保真保留原车轮廓、玻璃、车灯与停车位环境（以实物膜为准）。',
-        capEn: 'AI visual preview: 2025 Tesla Model 3 raw parking lot photo → Liquid Metallic GT Silver wrap style. Preserves vehicle silhouette, glass, headlights & parking lot context (visual preview only; actual film color varies with real lighting).'
+        capEn: 'AI visual preview: 2025 Tesla Model 3 raw parking-lot snapshot → Liquid Metallic GT Silver wrap style. Preserves silhouette, glass, headlights & lot context (visual reference only; actual film color varies under real lighting).',
+        capZh: 'AI 视觉预览样本：2025 Tesla Model 3 路边抓拍 → 液态金属 GT 银改色风格，高保真保留原车轮廓、玻璃、车灯与停车位环境（仅作视觉参考，实际以实物色卡与施工光线为准）。'
       },
       green: {
         img: 'assets/02_wrap_satin_green.jpg',
-        badgeZh: 'AFTER · 缎面军绿 + 锻造青铜轮毂',
-        badgeEn: 'AFTER · Satin Olive Green + Bronze Forged Wheels',
-        capZh: 'AI 视觉预览样本：同一张路边原图 → 缎面军绿半哑光风格 + 20 寸青铜锻造轮毂 + 黄色卡钳预览参考。',
-        capEn: 'Same raw street photo → Satin Military Olive Green wrap preview + 20" forged satin bronze wheels + yellow calipers (AI visual reference).'
+        badgeEn: 'AFTER · Satin Olive + Wheels',
+        badgeZh: 'AFTER · 缎面军绿 + 轮毂',
+        capEn: 'Same raw street photo → Satin Military Olive Green wrap preview + 20" forged satin bronze wheels + yellow calipers (AI visual reference).',
+        capZh: 'AI 视觉预览样本：同一张路边原图 → 缎面军绿半哑光风格 + 20 寸青铜锻造轮毂 + 黄色卡钳预览参考。'
       },
       studio: {
         img: 'assets/03_dealership_studio.jpg',
-        badgeZh: 'AFTER · 展厅影棚重打光（原白车）',
-        badgeEn: 'AFTER · Dealership Studio Relight (Stock White)',
-        capZh: 'AI 视觉预览样本：保留同一台原厂白色 Model 3，替换杂乱露天停车场为极简建筑感展厅影棚，重打顶置 LED 柔光箱 A 面倒影与深灰环氧地坪阴影。',
-        capEn: 'AI visual preview: same stock white Model 3 lifted out of the cluttered lot into a minimalist architectural dealership studio with overhead linear LED reflections and grounded slate-floor contact shadows.'
+        badgeEn: 'AFTER · Dealer Studio (White)',
+        badgeZh: 'AFTER · 展厅影棚（原白车）',
+        capEn: 'AI visual preview: same stock white Model 3 lifted out of the cluttered lot into a minimalist architectural dealership studio with overhead linear LED reflections and grounded slate-floor contact shadows.',
+        capZh: 'AI 视觉预览样本：保留同一台原厂白色 Model 3，替换杂乱露天停车场为极简建筑感展厅影棚，重打顶置 LED 柔光箱倒影与深灰地坪阴影。'
       }
     };
 
-    const I18N = {
+    const COPY = {
       en: {
-        brandSub: 'AI Wrap & Showroom Studio',
-        navCta: 'Get Samples / Pricing',
+        langBtn: '中文',
+        docTitle: 'AutoCoat Studio — AI Car Wrap Previews & Dealership Photo Studio',
+        brandSub: 'AI Wrap & Showroom',
+        navCta: '2 Free Samples',
         eyebrow: 'AUTOMOTIVE VISUAL LAB · WRAP & SHOWROOM AI',
         heroTitle: 'Turn Any Raw Street Car Photo Into Realistic Wrap Previews & Showroom Shots',
-        heroSub: 'Built for wrap shops, independent car dealers, Turo hosts & car owners. Quality-checked by our automotive engineering & AI visual QA pipeline for natural body-line speculars, satin/metallic finish fidelity, and clean studio lighting — delivered in ~10 minutes.',
-        ctaPrimary: 'Free 2-Render Sample on Your Car (Shops)',
-        ctaSecondary: 'View Owner Packs & Shop Plans',
-        m1: 'High-fidelity vehicle silhouette, glass & trim preservation',
-        m2: 'Gloss, satin, matte & liquid-metal CMF lighting tuning',
-        m3: 'Wrap Visualizer + Dealership Photo Studio in one',
-        m4: 'QA-verified ~10 min delivery · Self-serve roadmap open',
-        tabSilver: 'Liquid Metallic GT Silver',
+        heroSub: 'Built for independent wrap shops, used-car dealers, Turo hosts & car owners. Powered by an automotive-grade AI visual workflow with multi-stage automated QA for natural body-line speculars, satin/metallic finish fidelity, and clean architectural studio relighting — same-day turnaround.',
+        ctaPrimary: 'Try 2 Free Samples on Your Car',
+        ctaSecondary: 'View Pricing Plans',
+        m1: 'Preserves vehicle silhouette, glass & trim',
+        m2: 'Gloss, satin, matte & liquid-metal finishes',
+        m3: 'Wrap Visualizer + Dealership Photo Studio',
+        m4Val: 'Same-Day',
+        m4: '2–4 hr business-hours QA delivery',
+        tabSilver: 'Liquid Metallic Silver',
         tabGreen: 'Satin Olive + Bronze Wheels',
-        tabStudio: 'Dealership Studio (Stock White)',
-        dragHint: '← Drag slider (or press Arrow keys) to compare →',
-        badgeBefore: 'BEFORE · Raw iPhone Lot Photo',
-        capSilver: 'AI visual preview: 2025 Tesla Model 3 raw parking lot photo → Liquid Metallic GT Silver wrap style. Preserves vehicle silhouette, glass, headlights & parking lot context (visual preview only; actual film color varies with real lighting).',
+        tabStudio: 'Dealer Studio (Stock White)',
+        dragHint: '← Drag handle (or use Arrow keys) to compare →',
+        badgeBefore: 'BEFORE · Raw Lot Photo',
         whoTitle: 'Practical Commercial Visual Workflow for Wrap Shops, Dealers & Owners',
-        whoSub: 'Instead of paying separately for a dealership studio background tool and a wrap preview tool, AutoCoat Studio brings both workflows into one streamlined service.',
+        whoSub: 'Instead of paying separately for a dealership background tool and a wrap preview tool, AutoCoat Studio combines both workflows in one streamlined service.',
         use1Tag: 'WRAP & PPF SHOPS',
-        use1Title: 'Help Walk-In Clients Decide Faster',
-        use1Body: 'Snap a photo of your walk-in client’s actual car and show 6–8 realistic wrap finish previews with your shop watermark in ~10 minutes — reducing color hesitation during quotes.',
+        use1Title: 'Help Clients Choose Colors Faster',
+        use1Body: 'Send a daylight phone snapshot of a customer’s car and receive 6–8 realistic gloss, satin, or metallic wrap previews with optional shop watermark — reducing swatch-book hesitation during quotes.',
         use2Tag: 'USED CAR DEALERS & TURO',
-        use2Title: 'Upgrade Cluttered Lots Into Clean Showrooms',
-        use2Body: 'No physical photo booth required. Place outdoor inventory cars into a clean architectural concrete studio with overhead LED reflections and grounded floor shadows.',
+        use2Title: 'Upgrade Outdoor Lots Into Clean Showrooms',
+        use2Body: 'Skip the physical photo booth. Place outdoor inventory snapshots into a minimalist architectural concrete studio with overhead LED reflections and realistic floor shadows.',
         use3Tag: 'CAR OWNERS',
-        use3Title: 'Preview Full-Car Colors Before Booking a Wrap',
-        use3Body: 'Stop guessing from a tiny swatch book. Preview 6–8 popular wrap styles (Liquid Metallic Silver, Nardo Grey, Satin Olive, Midnight Purple) plus wheel/caliper combos on your own car photo first.',
-        priceTitle: 'Simple Commercial Pricing (USD & CNY)',
-        priceSub: 'QA-verified AI delivery today; wrap shops & dealers get 2 free sample renders on their own inventory car before subscribing.',
+        use3Title: 'See Full-Car Finishes Before Booking a Wrap',
+        use3Body: 'Stop guessing from a tiny swatch sample. Compare 6–8 popular wrap finishes (Liquid Metallic Silver, Nardo Grey, Satin Olive, Midnight Purple) plus optional wheel & caliper previews on your own car first.',
+        priceTitle: 'Transparent Pricing — Pay Per Car or Monthly Shop Credits',
+        priceSub: 'Multi-stage QA-verified delivery (1 free revision if any surface artifact occurs). Shops & dealers get 2 free sample renders on their own vehicle before subscribing.',
         p1Tag: 'CAR OWNERS',
         p1Name: '6–8 Wrap Preview Pack',
-        p1Price: '$9.99 <small>/ car (¥29.9 CN)</small>',
-        p1f1: '6–8 AI visual wrap previews on your own car photo',
-        p1f2: 'Gloss, satin, matte, liquid-metal & color-shift styles',
-        p1f3: 'Optional forged wheel & brake caliper color matching',
-        p1f4: 'High-res unwatermarked delivery within ~10 minutes',
+        p1Price: '$14.99 <small>/ car</small>',
+        p1f1: '6–8 AI wrap previews on your exact car photo',
+        p1f2: 'Gloss, satin, matte, metallic & chrome-style finishes',
+        p1f3: 'Optional forged wheel & brake caliper color previews',
+        p1f4: 'High-res unwatermarked images · same-day delivery (2–4 hrs business hours)',
         p1Btn: 'Order Owner Pack',
         p2Tag: 'RECOMMENDED · SHOPS & DEALERS',
-        p2Name: 'Wrap Shop & Dealer Monthly',
-        p2Price: '$39 <small>/ mo (¥499 CN)</small>',
-        p2f1: '100 commercial renders/mo (Wraps + Showroom Studio)',
-        p2f2: 'Optional custom shop logo watermark & proposal layout',
-        p2f3: 'Wide finish library (gloss, satin, matte & metallic styles)',
-        p2f4: 'Priority delivery queue + early access when self-serve web app launches',
-        p2Btn: 'Claim 2 Free Shop Renders',
-        p3Tag: 'HIGH-VOLUME LOTS & E-COM',
-        p3Name: 'Dealer Pro / Custom Workflow',
-        p3Price: '$79 <small>/ mo (¥999/mo CN)</small>',
-        p3f1: '300+ monthly dealership studio swaps & plate masking',
-        p3f2: 'Consistent multi-angle lighting across full inventory',
-        p3f3: 'Wheel, bodykit & aftermarket e-commerce studio shots',
-        p3f4: '1-on-1 custom studio calibration & batch support',
-        p3Btn: 'Start Pro Trial',
-        orderEyebrow: 'FREE SAMPLE PROOF · JUDGE THE OUTPUT ON YOUR OWN CAR',
-        orderTitle: 'Send 1 Photo of Your Car — Get 2 Commercial Renders Free',
-        orderSub: 'Wrap shops and car dealers: email or DM 1 raw snapshot of any car on your lot. We send back 1 wrap style preview + 1 dealership studio swap so you can evaluate the quality yourself.',
+        p2Name: 'Shop Starter Monthly',
+        p2Price: '$49 <small>/ month</small>',
+        p2f1: '40 commercial renders/mo (Wraps + Showroom Studio)',
+        p2f2: 'Optional shop logo watermark & clean proposal layout',
+        p2f3: 'Wide finish library (gloss, satin, matte & liquid-metal styles)',
+        p2f4: 'Priority same-day queue + early access to upcoming self-serve portal',
+        p2Btn: 'Try 2 Free Shop Samples',
+        p3Tag: 'HIGH-VOLUME LOTS & STUDIOS',
+        p3Name: 'Dealer Pro Monthly',
+        p3Price: '$99 <small>/ month</small>',
+        p3f1: '100 commercial renders/mo (Dealership Studio + Wraps)',
+        p3f2: 'Consistent architectural studio style across inventory batches',
+        p3f3: 'Aftermarket wheel, bodykit & e-commerce showcase previews',
+        p3f4: 'Dedicated priority turnaround & custom prompt calibration',
+        p3Btn: 'Request Pro Trial',
+        orderEyebrow: 'FREE SAMPLE PROOF · JUDGE ON YOUR OWN VEHICLE',
+        orderTitle: 'Send 1 Photo of Your Car — Get 2 Commercial Previews Free',
+        orderSub: 'Wrap shops & dealers: send 1 clear daylight photo of any vehicle in your shop or lot. We return 2 AI visual previews (wrap finish or dealership studio swap) within 2–4 business hours so you can inspect the realism before paying a cent.',
         orderMailBtn: 'Email Your Car Photo',
         copyEmailBtn: 'Copy weinx001@gmail.com',
         orderXBtn: 'DM on X @BKnightWeiX',
-        step1T: '01 · Send 1 Raw Phone Snapshot',
-        step1D: 'Front 3/4 or rear 3/4 daylight photo in any parking lot works cleanly.',
-        step2T: '02 · Pick Finish or Studio Scene',
-        step2D: 'e.g. Liquid Metallic Silver, Satin Olive Green, Nardo Grey, Luxury Concrete Studio.',
-        step3T: '03 · Receive Verified Previews in ~10 Min',
-        step3D: 'QA-checked for clean surface reflections & proportions (AI preview for visual reference; real film varies with lighting).',
+        localeNote: 'Payments accepted via card / invoice (USD) once you approve your free sample renders. Self-serve instant web checkout rolling out next.',
+        step1T: '01 · Send 1 Raw Daylight Snapshot',
+        step1D: 'Front 3/4 or rear 3/4 phone photo in any driveway or parking lot works cleanly.',
+        step2T: '02 · Pick Your Finishes or Studio',
+        step2D: 'e.g. Liquid Metallic Silver, Satin Olive Green, Nardo Grey, or Architectural Concrete Studio.',
+        step3T: '03 · Same-Day Verified Delivery',
+        step3D: 'Multi-stage QA checks silhouette & surface reflections (typically 2–4 hrs business hours; AI preview for visual reference only).',
         disclaimer: 'Disclaimer: All showcase and delivered renders are AI-generated visual previews for color and presentation reference only; actual physical wrap film appearance varies by manufacturer batch and lighting. AutoCoat Studio is an independent service unaffiliated with any vehicle or vinyl film brand.',
-        footTool: 'AutoScale Blueprint Tool ↗'
+        footTool: 'AutoScale Blueprint Tool ↗',
+        mailtoHref: 'mailto:weinx001@gmail.com?subject=AutoCoat%20Studio%20-%202%20Free%20Car%20Preview%20Samples&body=Hi%20AutoCoat%20Studio%2C%0A%0A1.%20Car%20Model%3A%20%0A2.%20Wrap%20Colors%20or%20Studio%20Style%20Wanted%3A%20%0A3.%20Shop%20Name%20(optional)%3A%20%0A(Please%20attach%201%20clear%20daylight%20photo%20of%20your%20car)'
+      },
+      zh: {
+        langBtn: 'EN',
+        docTitle: 'AutoCoat Studio 车影魔镜 — AI 汽车改色膜预览与展厅影棚精修',
+        brandSub: '车影魔镜',
+        navCta: '免费测 2 张样图',
+        eyebrow: 'AUTOMOTIVE VISUAL LAB · 汽车改色与展厅影棚 AI',
+        heroTitle: '一张路边实拍图，把爱车变成真实改色膜提案与豪华展厅大片',
+        heroSub: '专为独立贴膜改装店、精品二手车商与准备改色的车主打造。基于汽车级 AI 视觉流水线与多阶段自动化质检，力求高保真保留原车轮廓、漆面/缎面光影与展厅柔光箱倒影——工作时段当日极速交付。',
+        ctaPrimary: '免费测 2 张你的实车图（门店专享）',
+        ctaSecondary: '查看车主体验包与门店月卡',
+        m1: '高保真保留原车轮廓、灯组与视角',
+        m2: '清漆 / 缎面 / 哑光 / 液态金属物理反光调校',
+        m3: '实车改色预览 + 豪华展厅影棚精修合一',
+        m4Val: '当日交付',
+        m4: '工作时段 2–4 小时质检交付',
+        tabSilver: '液态金属 GT 银',
+        tabGreen: '缎面军绿 + 青铜轮毂',
+        tabStudio: '展厅影棚（原白车）',
+        dragHint: '← 左右拖动中间滑块（或按方向键）对比原车与精修 →',
+        badgeBefore: 'BEFORE · 手机路边原图',
+        whoTitle: '面向商业沟通与选色决策的汽车视觉辅助工具',
+        whoSub: '市面上不少工具将「二手车影棚换景」与「贴膜改色预览」拆分售卖；AutoCoat Studio 将两类高频视觉预览整合为一套轻量工作流。',
+        use1Tag: '贴膜 / 改装门店',
+        use1Title: '减少客户「想象不出效果」的犹豫',
+        use1Body: '发送客户实车手机直拍照，工作时段 2–4 小时回传 6–8 套清漆/缎面/金属改色风格预览图（可叠加门店 Logo 水印），辅助客户直观确定施工配色。',
+        use2Tag: '精品二手车商 / 租赁车队',
+        use2Title: '露天杂乱停车场换为统一展厅视觉',
+        use2Body: '无需自建高成本实体摄影棚。把露天收车现场照片置入极简建筑感展厅并重打顶置灯箱倒影与轮胎接触阴影，提升车源首图质感。',
+        use3Tag: '准备改色的个人车主',
+        use3Title: '施工前先看整车视觉参考',
+        use3Body: '色卡面积小、难以想象整车观感？上传你的实车照，一次性对比 6–8 种热门颜色（液态金属银、纳多灰、缎面军绿、午夜紫及轮毂/卡钳配色参考）后再决定施工方案。',
+        priceTitle: '透明商用定价 — 按单车或门店月卡结算',
+        priceSub: '多阶段 AI 质检交付（如有明显穿帮免费重调 1 次）；贴膜门店与车商可先免费试测 2 张自家在售/客户实车图，满意再订购。',
+        p1Tag: '个人车主首选',
+        p1Name: '单车 6–8 色改色预览包',
+        p1Price: '¥29.9 <small>/ 台</small>',
+        p1f1: '基于你的 1 张原车实拍，生成 6–8 套指定风格效果图',
+        p1f2: '支持清漆 / 哑光 / 缎面 / 液态金属 / 电镀风格质感',
+        p1f3: '可选配轮毂样式与刹车卡钳配色预览参考',
+        p1f4: '高清无水印原图 · 工作时段 2–4 小时当日交付',
+        p1Btn: '预约单车改色包',
+        p2Tag: '推荐方案 · 门店商用版',
+        p2Name: '贴膜店 / 车商轻享月卡',
+        p2Price: '¥299 <small>/ 月</small>',
+        p2f1: '每月 40 张商用精修额度（改色 + 影棚通用）',
+        p2f2: '支持叠加门店专属 Logo 与联系方式提案页',
+        p2f3: '覆盖主流清漆 / 缎面 / 哑光 / 液态金属改色风格参考',
+        p2f4: '优先当日通道交付 · 后续自助 Web 端上线后优先开放体验',
+        p2Btn: '免费试测 2 张门店实车',
+        p3Tag: '批量车商 / 改装厂',
+        p3Name: '车商专业月卡',
+        p3Price: '¥599 <small>/ 月</small>',
+        p3f1: '每月 100 张批量展厅影棚换景与改色预览',
+        p3f2: '全库存统一建筑感展厅风格与光影口径',
+        p3f3: '轮毂 / 包围 / 车品电商详情页场景预览支持',
+        p3f4: '专属优先排期与定制提示词调校支持',
+        p3Btn: '申请专业版试用',
+        orderEyebrow: 'FREE SAMPLE PROOF · 先看自家车样图再决定',
+        orderTitle: '发来 1 张你的实车原图，免费回传 2 张预览样图',
+        orderSub: '贴膜店 / 二手车商发任意 1 张客户车或库存车白天实拍图，我们在工作时段 2–4 小时内免费回传 2 张 AI 视觉样图（指定改色风格或展厅影棚换景），验收满意再考虑合作。',
+        orderMailBtn: '发送邮件提交实车图',
+        copyEmailBtn: '复制邮箱 weinx001@gmail.com',
+        orderXBtn: '海外 X 私信 @BKnightWeiX',
+        localeNote: '国内支持邮件发送原车图（或复制邮箱通过 QQ/163/微信邮箱发送），确认样图满意后支持微信/支付宝/闲鱼担保结算。',
+        step1T: '01 · 发送 1 张白天手机实拍图',
+        step1D: '前 45° 或侧后 45° 最佳，普通停车场/路边直拍即可，无需修图。',
+        step2T: '02 · 指定色系或展厅风格',
+        step2D: '例：液态金属银 / 缎面军绿 / 纳多灰 / 极简建筑感白棚 / 换轮毂卡钳。',
+        step3T: '03 · 当日质检交付高清图',
+        step3D: '多阶段质检核验车身轮廓与反光一致性（工作时段 2–4 小时；AI 预览仅供参考，实际以实物膜与现场光线为准）。',
+        disclaimer: '免责声明：本站所有样图与交付成品均为 AI 视觉预览参考，实际贴膜颜色与光泽受物理批次及环境光线影响；独立第三方服务，与任何汽车或改色膜品牌无隶属/授权关系。',
+        footTool: 'AutoScale 车尺蓝图工具 ↗',
+        mailtoHref: 'mailto:weinx001@gmail.com?subject=AutoCoat%20Studio%20%E5%85%8D%E8%B4%B92%E5%BC%A0%E5%AE%9E%E8%BD%A6%E6%A0%B7%E5%9B%BE%E7%94%B3%E8%AF%B7&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%AF%95%E6%B5%8B%202%20%E5%BC%A0%E5%AE%9E%E8%BD%A6%E9%A2%84%E8%A7%88%E6%A0%B7%E5%9B%BE%EF%BC%9A%0A1.%20%E8%BD%A6%E5%9E%8B%EF%BC%9A%0A2.%20%E6%83%B3%E7%9C%8B%E7%9A%84%E6%94%B9%E8%89%B2%E6%88%96%E5%B1%95%E5%8E%85%E9%A3%8E%E6%A0%BC%EF%BC%9A%0A3.%20%E9%97%A8%E5%BA%97%E5%90%8D%E7%A7%B0%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89%EF%BC%9A%0A%EF%BC%88%E8%AF%B7%E5%9C%A8%E9%99%84%E4%BB%B6%E6%B7%BB%E5%8A%A0%201%20%E5%BC%A0%E7%99%BD%E5%A4%A9%E6%B8%85%E6%99%B0%E5%AE%9E%E8%BD%A6%E7%85%A7%EF%BC%89'
       }
     };
 
-    let currentLang = 'zh';
+    // Preload all 3 after images so mode tab switching is instant
+    Object.values(MODES).forEach(m => { const img = new Image(); img.src = m.img; });
+
+    function detectInitialLang() {
+      const p = new URLSearchParams(window.location.search).get('lang');
+      if (p === 'zh' || p === 'en') return p;
+      const nav = (navigator.language || 'en').toLowerCase();
+      return nav.startsWith('zh') ? 'zh' : 'en';
+    }
+
+    let currentLang = detectInitialLang();
     let currentMode = 'silver';
-    const zhCache = {};
-    document.querySelectorAll('[data-i18n]').forEach(el => { zhCache[el.dataset.i18n] = el.innerHTML; });
 
     function applyMode(mode) {
       currentMode = mode;
       const m = MODES[mode];
       const afterImg = document.getElementById('afterImg');
+      const label = currentLang === 'zh' ? m.badgeZh : m.badgeEn;
+      afterImg.style.opacity = '0.65';
+      afterImg.onload = () => { afterImg.style.opacity = '1'; };
       afterImg.src = m.img;
-      afterImg.alt = currentLang === 'zh' ? m.badgeZh : m.badgeEn;
-      document.getElementById('badgeAfter').textContent = currentLang === 'zh' ? m.badgeZh : m.badgeEn;
+      if (afterImg.complete) afterImg.style.opacity = '1';
+      afterImg.alt = label;
+      document.getElementById('badgeAfter').textContent = label;
       document.getElementById('stageCaption').textContent = currentLang === 'zh' ? m.capZh : m.capEn;
+      document.getElementById('comparePanel').setAttribute('aria-labelledby', 'tab-' + mode);
       document.querySelectorAll('.mode-tab').forEach(btn => {
         const active = btn.dataset.mode === mode;
         btn.classList.toggle('active', active);
@@ -529,33 +651,43 @@
 
     function applyLang(lang) {
       currentLang = lang;
+      const dict = COPY[lang] || COPY.en;
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.title = lang === 'en'
-        ? 'AutoCoat Studio — AI Car Wrap Preview & Dealership Showroom Studio'
-        : 'AutoCoat Studio 车影魔镜 — AI 汽车改色膜预览与展厅影棚精修';
+      document.title = dict.docTitle;
+      document.getElementById('langToggle').textContent = dict.langBtn;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.dataset.i18n;
-        el.innerHTML = lang === 'en' ? (I18N.en[k] || zhCache[k]) : zhCache[k];
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
       });
+      document.getElementById('mailtoLink').href = dict.mailtoHref;
       document.getElementById('beforeImg').alt = lang === 'en'
         ? 'Original raw street snapshot of pearl white Tesla Model 3'
         : '2025款白色特斯拉 Model 3 路边停车场手机原图';
-      document.getElementById('compareBox').setAttribute('aria-label', lang === 'en'
-        ? 'Before and after vehicle comparison slider'
-        : '原车与 AI 精修效果对比滑块');
+      document.getElementById('handle').setAttribute('aria-label', lang === 'en'
+        ? 'Before and after comparison position'
+        : '原车与 AI 精修效果对比滑块位置');
       applyMode(currentMode);
     }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      applyLang(currentLang === 'zh' ? 'en' : 'zh');
+    });
+
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => applyMode(btn.dataset.mode));
+    });
 
     document.getElementById('copyEmailBtn').addEventListener('click', () => {
       const btn = document.getElementById('copyEmailBtn');
       const email = 'weinx001@gmail.com';
+      const reset = () => { btn.textContent = COPY[currentLang].copyEmailBtn; };
       const showCopied = () => {
         btn.textContent = currentLang === 'en' ? 'Copied: ' + email : '已复制 ' + email;
-        setTimeout(() => { btn.textContent = currentLang === 'en' ? I18N.en.copyEmailBtn : zhCache.copyEmailBtn; }, 2000);
+        setTimeout(reset, 2000);
       };
       const showFallback = () => {
         btn.textContent = currentLang === 'en' ? 'Copy manually: ' + email : '请手动复制：' + email;
-        setTimeout(() => { btn.textContent = currentLang === 'en' ? I18N.en.copyEmailBtn : zhCache.copyEmailBtn; }, 3500);
+        setTimeout(reset, 3500);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(showCopied).catch(showFallback);
@@ -571,19 +703,14 @@
       }
     });
 
-    document.getElementById('langToggle').addEventListener('click', () => {
-      applyLang(currentLang === 'zh' ? 'en' : 'zh');
-    });
-    document.querySelectorAll('.mode-tab').forEach(btn => {
-      btn.addEventListener('click', () => applyMode(btn.dataset.mode));
-    });
-
-    // Interactive pointer + keyboard slider
+    // Gesture-safe comparison slider (does NOT hijack vertical touch scrolling on mobile!)
     const box = document.getElementById('compareBox');
     const afterLayer = document.getElementById('afterLayer');
     const divider = document.getElementById('divider');
     const handle = document.getElementById('handle');
-    let dragging = false;
+    let pointerActive = false;
+    let scrubbing = false;
+    let startX = 0, startY = 0;
     let currentPct = 50;
 
     function applyPct(pct) {
@@ -591,7 +718,7 @@
       afterLayer.style.clipPath = `inset(0 0 0 ${currentPct}%)`;
       divider.style.left = currentPct + '%';
       handle.style.left = currentPct + '%';
-      box.setAttribute('aria-valuenow', String(currentPct));
+      handle.setAttribute('aria-valuenow', String(currentPct));
     }
 
     function setPos(clientX) {
@@ -599,20 +726,56 @@
       if (!rect.width) return;
       applyPct(((clientX - rect.left) / rect.width) * 100);
     }
-    box.addEventListener('pointerdown', e => {
-      dragging = true;
-      try { box.setPointerCapture(e.pointerId); } catch (_) {}
+
+    handle.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      pointerActive = true; scrubbing = true;
+      try { handle.setPointerCapture(e.pointerId); } catch (_) {}
       setPos(e.clientX);
     });
-    box.addEventListener('pointermove', e => { if (dragging) setPos(e.clientX); });
-    box.addEventListener('pointerup', () => { dragging = false; });
-    box.addEventListener('pointercancel', () => { dragging = false; });
-    box.addEventListener('keydown', e => {
+    handle.addEventListener('pointermove', e => { if (scrubbing) setPos(e.clientX); });
+    handle.addEventListener('pointerup', () => { pointerActive = false; scrubbing = false; });
+    handle.addEventListener('pointercancel', () => { pointerActive = false; scrubbing = false; });
+
+    box.addEventListener('pointerdown', e => {
+      pointerActive = true;
+      startX = e.clientX; startY = e.clientY;
+      // On desktop mouse, immediately allow click-to-jump; on touch, wait for horizontal gesture intent
+      if (e.pointerType === 'mouse') {
+        scrubbing = true;
+        try { box.setPointerCapture(e.pointerId); } catch (_) {}
+        setPos(e.clientX);
+      } else {
+        scrubbing = false;
+      }
+    });
+    box.addEventListener('pointermove', e => {
+      if (!pointerActive) return;
+      if (!scrubbing) {
+        const dx = Math.abs(e.clientX - startX);
+        const dy = Math.abs(e.clientY - startY);
+        if (dx > 8 && dx > dy * 1.2) {
+          scrubbing = true;
+          try { box.setPointerCapture(e.pointerId); } catch (_) {}
+        } else if (dy > 10) {
+          pointerActive = false; // Yield cleanly to vertical page scroll
+          return;
+        }
+      }
+      if (scrubbing) setPos(e.clientX);
+    });
+    box.addEventListener('pointerup', () => { pointerActive = false; scrubbing = false; });
+    box.addEventListener('pointercancel', () => { pointerActive = false; scrubbing = false; });
+
+    handle.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); applyPct(currentPct - 5); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); applyPct(currentPct + 5); }
       else if (e.key === 'Home') { e.preventDefault(); applyPct(4); }
       else if (e.key === 'End') { e.preventDefault(); applyPct(96); }
     });
+
+    // Apply initial detected locale immediately
+    applyLang(currentLang);
   </script>
 </body>
 </html>
