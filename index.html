@@ -127,7 +127,7 @@
 
     .compare-box {
       position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 660px;
-      background: #060708; overflow: hidden; user-select: none; touch-action: none; cursor: ew-resize;
+      background: #060708; overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize;
     }
     .compare-box img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
@@ -160,7 +160,7 @@
     }
 
     /* Sections */
-    section { padding: 68px 0; border-top: 1px solid var(--line); }
+    section { padding: 68px 0; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
     .sec-head { margin-bottom: 32px; }
     .sec-head h2 { font-size: clamp(24px, 3.2vw, 36px); letter-spacing: -0.02em; margin-bottom: 8px; }
     .sec-head p { color: var(--muted); max-width: 680px; }
@@ -239,10 +239,10 @@
         </div>
 
         <div class="trust-strip">
-          <div class="metric"><strong>1:1 Lock</strong><span data-i18n="m1">高保真锁定原车轮廓、灯组与视角</span></div>
-          <div class="metric"><strong>3M / Avery</strong><span data-i18n="m2">真实膜面物理反光（清漆/缎面/液态金属）</span></div>
+          <div class="metric"><strong>1:1 Lock</strong><span data-i18n="m1">高保真保留原车轮廓、灯组与视角</span></div>
+          <div class="metric"><strong>CMF Lab</strong><span data-i18n="m2">清漆 / 缎面 / 哑光 / 液态金属物理反光调校</span></div>
           <div class="metric"><strong>2-in-1</strong><span data-i18n="m3">实车改色预览 + 豪华展厅影棚精修合一</span></div>
-          <div class="metric"><strong>~10 min</strong><span data-i18n="m4">设计师核验交付 · 自助 Web 版同步开放内测</span></div>
+          <div class="metric"><strong>~10 min</strong><span data-i18n="m4">设计师核验交付 · 自助版按需求进度开放</span></div>
         </div>
 
         <!-- Interactive Before/After Slider -->
@@ -277,8 +277,8 @@
           </div>
 
           <div class="stage-foot">
-            <span id="stageCaption" aria-live="polite" data-i18n="capSilver">实测样本：2025 Tesla Model 3 路边抓拍 → 液态金属 GT 银改色膜，保留原始环境光影、玻璃、车灯与背景停车位零畸变。</span>
-            <span style="font-family:var(--mono);color:var(--gold);">AUTOCOAT ENGINE v1.0</span>
+            <span id="stageCaption" aria-live="polite" data-i18n="capSilver">AI 视觉预览样本：2025 Tesla Model 3 路边抓拍 → 液态金属 GT 银改色膜风格，高保真保留原车轮廓、玻璃、车灯与停车位环境（实车施工颜色受光线与批次影响，以实物膜为准）。</span>
+            <span style="font-family:var(--mono);color:var(--gold);">AI PREVIEW · AUTOCOAT v1.0</span>
           </div>
         </div>
       </div>
@@ -288,24 +288,24 @@
     <section>
       <div class="wrap">
         <div class="sec-head">
-          <h2 data-i18n="whoTitle">不是玩具滤镜，是直接帮你签单和省钱的商业工具</h2>
-          <p data-i18n="whoSub">对比海外 CarStudio（$41–$156/月）与 WrapConfigurator（$50/月）分开收费，AutoCoat Studio 把两大高频商业刚需合二为一。</p>
+          <h2 data-i18n="whoTitle">面向商业沟通与选色决策的汽车视觉辅助工具</h2>
+          <p data-i18n="whoSub">市面上不少工具将「二手车影棚换景」与「贴膜改色预览」拆分售卖；AutoCoat Studio 将两类高频视觉预览整合为一套轻量工作流。</p>
         </div>
         <div class="grid-3">
           <div class="card">
             <span class="tag-pill" data-i18n="use1Tag">贴膜 / 改装门店</span>
-            <h3 data-i18n="use1Title">打掉客户「我回去想想」</h3>
-            <p style="color:var(--muted);font-size:14px;" data-i18n="use1Body">客户进店纠结颜色？现场拍一张他的爱车，几分钟出 6 套真实膜面效果图（可加门店 Logo 水印），当场锁定 ¥4,000–¥15,000 / $3,500–$6,000 施工订单。</p>
+            <h3 data-i18n="use1Title">减少客户「想象不出效果」的犹豫</h3>
+            <p style="color:var(--muted);font-size:14px;" data-i18n="use1Body">客户进店纠结颜色？现场拍一张他的实车，约 10 分钟生成 6–8 套常见改色膜风格预览图（可加门店 Logo 水印），辅助客户更直观地确定施工配色。</p>
           </div>
           <div class="card">
             <span class="tag-pill" data-i18n="use2Tag">精品二手车商 / Turo 车主</span>
-            <h3 data-i18n="use2Title">路边杂乱背景秒变展厅大片</h3>
-            <p style="color:var(--muted);font-size:14px;" data-i18n="use2Body">无需建几十万实体摄影棚。把收车现场的杂乱停车场图一键置入极简建筑感展厅，真实轮胎接触阴影 + 顶置灯箱倒影，显著拉高平台点击与出价。</p>
+            <h3 data-i18n="use2Title">路边杂乱背景替换为统一展厅视觉</h3>
+            <p style="color:var(--muted);font-size:14px;" data-i18n="use2Body">无需自建高成本实体摄影棚。把露天收车现场照片置入极简建筑感展厅并重打环境光与接触阴影，帮助车源展示更整洁统一。</p>
           </div>
           <div class="card">
             <span class="tag-pill" data-i18n="use3Tag">准备改色的个人车主</span>
-            <h3 data-i18n="use3Title">花一顿快餐钱，避开 ¥5,000 翻车</h3>
-            <p style="color:var(--muted);font-size:14px;" data-i18n="use3Body">色卡巴掌大，贴整车全凭想象？上传你的实车照，一次性看清 6–8 种热门颜色（液态金属银、纳多灰、缎面军绿、午夜紫、卡钳/轮毂搭配）再下单施工。</p>
+            <h3 data-i18n="use3Title">施工前先看整车视觉参考</h3>
+            <p style="color:var(--muted);font-size:14px;" data-i18n="use3Body">色卡面积小、难以想象整车观感？上传你的实车照，一次性对比 6–8 种热门颜色（液态金属银、纳多灰、缎面军绿、午夜紫及轮毂/卡钳配色参考）后再决定施工方案。</p>
           </div>
         </div>
       </div>
@@ -333,14 +333,14 @@
           </div>
 
           <div class="card featured">
-            <span class="tag-pill" style="background:var(--accent);color:#fff;border-color:transparent;" data-i18n="p2Tag">最畅销 · 门店签单神器</span>
+            <span class="tag-pill" style="background:var(--accent);color:#fff;border-color:transparent;" data-i18n="p2Tag">推荐方案 · 门店商用版</span>
             <h3 data-i18n="p2Name">贴膜店 / 二手车商月卡</h3>
             <div class="price" data-i18n="p2Price">¥499 <small>/ 月（海外 $39/mo）</small></div>
             <ul class="ul">
               <li data-i18n="p2f1">每月 100 张商用精修额度（改色 + 影棚通用）</li>
-              <li data-i18n="p2f2">自动叠加门店专属 Logo 与联系方式提案页</li>
-              <li data-i18n="p2f3">覆盖 3M / Avery / Inozetek / 车衣裳主流色号</li>
-              <li data-i18n="p2f4">优先通道交付 + 免费升级自助 Web SaaS 账号</li>
+              <li data-i18n="p2f2">支持叠加门店专属 Logo 与联系方式提案页</li>
+              <li data-i18n="p2f3">覆盖常见主流清漆/缎面/哑光/金属改色风格参考</li>
+              <li data-i18n="p2f4">优先通道交付 · 后续自助 Web 端上线后优先开放试用</li>
             </ul>
             <a class="btn btn-primary" href="#order" data-i18n="p2Btn">免费试测 2 张门店实车</a>
           </div>
@@ -366,13 +366,14 @@
       <div class="wrap">
         <div class="cta-box">
           <div>
-            <div class="eyebrow" data-i18n="orderEyebrow">ZERO-RISK PROOF · 看到效果再付费</div>
-            <h2 style="font-size:clamp(24px,3vw,34px);margin-bottom:12px;" data-i18n="orderTitle">发来 1 张你的实车原图，立刻看真车质感</h2>
+            <div class="eyebrow" data-i18n="orderEyebrow">FREE SAMPLE PROOF · 先看样图再决定</div>
+            <h2 style="font-size:clamp(24px,3vw,34px);margin-bottom:12px;" data-i18n="orderTitle">发来 1 张你的实车原图，先看 2 张免费样图</h2>
             <p style="color:var(--muted);margin-bottom:22px;" data-i18n="orderSub">
-              贴膜店/二手车商发任意 1 张客户车或库存车实拍图，我们免费回传 2 张无套路实车样图（1 张指定改色 + 1 张豪华展厅影棚），觉得能帮你多签单再开通月卡。
+              贴膜店/二手车商发任意 1 张客户车或库存车实拍图，我们免费回传 2 张 AI 实车预览样图（1 张指定改色风格 + 1 张展厅影棚换景），确认效果符合门店标准再考虑月卡。
             </p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
               <a class="btn btn-primary" href="mailto:weinx001@gmail.com?subject=AutoCoat%20Studio%20-%20Free%202-Render%20Car%20Sample&body=Hi%20AutoCoat%20Studio%2C%0A%0A1.%20Car%20Model%3A%20%0A2.%20Wrap%20Color%20%2F%20Studio%20Style%20Wanted%3A%20%0A3.%20Shop%20Name%20(optional)%3A%20%0A(Attach%201%20clear%20daylight%20photo%20of%20your%20car)" data-i18n="orderMailBtn">邮件发送实车图（国际/全球）</a>
+              <button class="btn btn-ghost" id="copyEmailBtn" type="button" data-i18n="copyEmailBtn">复制邮箱 weinx001@gmail.com</button>
               <a class="btn btn-ghost" href="https://x.com/BKnightWeiX" target="_blank" rel="noopener noreferrer" data-i18n="orderXBtn">X / Twitter 私信 @BKnightWeiX</a>
             </div>
           </div>
@@ -386,8 +387,8 @@
               <span data-i18n="step2D">例：液态金属银 / 缎面军绿 / 纳多灰 / 保时捷风极简白棚 / 换轮毂卡钳。</span>
             </div>
             <div>
-              <strong data-i18n="step3T">03 · 10 分钟拿到商业成片</strong>
-              <span data-i18n="step3D">汽车设计师核验 A 面高光与车身比例无畸变后发回高清成品。</span>
+              <strong data-i18n="step3T">03 · 约 10 分钟拿到商业预览图</strong>
+              <span data-i18n="step3D">由汽车设计师人工核验 A 面高光与原车轮廓一致性后发回高清成品（AI 预览图仅供参考，实际膜色以实物色卡与施工环境光为准）。</span>
             </div>
           </div>
         </div>
@@ -397,9 +398,12 @@
 
   <footer>
     <div class="wrap foot-row">
-      <div>© 2026 AutoCoat Studio · OPCompany Automotive Visual Lab</div>
+      <div>
+        <div>© 2026 AutoCoat Studio · OPCompany Automotive Visual Lab</div>
+        <div style="font-size:11px;margin-top:4px;opacity:.75;" data-i18n="disclaimer">免责声明：本站所有样图与交付成品均为 AI 视觉预览参考，实际贴膜颜色与光泽受物理批次及环境光线影响；独立第三方服务，与任何汽车或改色膜品牌无隶属/授权关系。</div>
+      </div>
       <div style="display:flex;gap:18px;">
-        <a href="https://weinx001.github.io/autoscale-studio/" target="_blank" rel="noopener noreferrer">AutoScale 车尺蓝图工具 ↗</a>
+        <a href="https://weinx001.github.io/autoscale-studio/" target="_blank" rel="noopener noreferrer" data-i18n="footTool">AutoScale 车尺蓝图工具 ↗</a>
         <a href="mailto:weinx001@gmail.com">weinx001@gmail.com</a>
       </div>
     </div>
@@ -411,22 +415,22 @@
         img: 'assets/01_wrap_liquid_silver.jpg',
         badgeZh: 'AFTER · 液态金属 GT 银',
         badgeEn: 'AFTER · Liquid Metallic GT Silver',
-        capZh: '实测样本：2025 Tesla Model 3 路边抓拍 → 液态金属 GT 银改色膜，保留原始环境光影、玻璃、车灯与背景停车位零畸变。',
-        capEn: 'Real proof: 2025 Tesla Model 3 raw parking lot photo → Liquid Metallic GT Silver vinyl wrap. Original lighting, glass, headlights & background preserved with zero distortion.'
+        capZh: 'AI 视觉预览样本：2025 Tesla Model 3 路边抓拍 → 液态金属 GT 银改色膜风格，高保真保留原车轮廓、玻璃、车灯与停车位环境（以实物膜为准）。',
+        capEn: 'AI visual preview: 2025 Tesla Model 3 raw parking lot photo → Liquid Metallic GT Silver wrap style. Preserves vehicle silhouette, glass, headlights & parking lot context (visual preview only; actual film color varies with real lighting).'
       },
       green: {
         img: 'assets/02_wrap_satin_green.jpg',
         badgeZh: 'AFTER · 缎面军绿 + 锻造青铜轮毂',
         badgeEn: 'AFTER · Satin Olive Green + Bronze Forged Wheels',
-        capZh: '实测样本：同一张路边原图 → 缎面军绿半哑光膜面 + 20 寸青铜锻造轮毂 + 黄色卡钳，真实漫反射质感拒绝塑料 AI 味。',
-        capEn: 'Same raw street photo → Satin Military Olive Green wrap + 20" forged satin bronze wheels + yellow calipers. True semi-matte sheen, zero plastic AI look.'
+        capZh: 'AI 视觉预览样本：同一张路边原图 → 缎面军绿半哑光风格 + 20 寸青铜锻造轮毂 + 黄色卡钳预览参考。',
+        capEn: 'Same raw street photo → Satin Military Olive Green wrap preview + 20" forged satin bronze wheels + yellow calipers (AI visual reference).'
       },
       studio: {
         img: 'assets/03_dealership_studio.jpg',
         badgeZh: 'AFTER · 展厅影棚重打光（原白车）',
         badgeEn: 'AFTER · Dealership Studio Relight (Stock White)',
-        capZh: '实测样本：保留同一台原厂白色 Model 3，替换杂乱露天停车场为极简建筑感展厅影棚，重打顶置 LED 柔光箱 A 面倒影与深灰环氧地坪阴影。',
-        capEn: 'Same stock pearl-white Model 3 lifted out of the cluttered lot into a minimalist architectural dealership studio with overhead linear LED reflections and grounded slate-floor contact shadows.'
+        capZh: 'AI 视觉预览样本：保留同一台原厂白色 Model 3，替换杂乱露天停车场为极简建筑感展厅影棚，重打顶置 LED 柔光箱 A 面倒影与深灰环氧地坪阴影。',
+        capEn: 'AI visual preview: same stock white Model 3 lifted out of the cluttered lot into a minimalist architectural dealership studio with overhead linear LED reflections and grounded slate-floor contact shadows.'
       }
     };
 
@@ -435,47 +439,48 @@
         brandSub: 'AI Wrap & Showroom Studio',
         navCta: 'Get Samples / Pricing',
         eyebrow: 'AUTOMOTIVE DESIGN GRADE · CMF & SHOWROOM AI',
-        heroTitle: 'Turn Any Raw Street Car Photo Into Photorealistic Wrap Previews & Showroom Shots',
-        heroSub: 'Built for wrap shops, independent car dealers, Turo hosts & car owners. Engineered by automotive designers for true A-surface speculars, authentic 3M/Avery/Inozetek satin & metallic finishes, and zero geometry distortion.',
+        heroTitle: 'Turn Any Raw Street Car Photo Into Realistic Wrap Previews & Showroom Shots',
+        heroSub: 'Built for wrap shops, independent car dealers, Turo hosts & car owners. Guided by automotive designers for natural A-surface speculars, satin/metallic finish fidelity, and clean studio lighting — designer-verified delivery in ~10 minutes.',
         ctaPrimary: 'Free 2-Render Sample on Your Car (Shops)',
         ctaSecondary: 'View Owner Packs & Shop Plans',
         m1: 'High-fidelity vehicle silhouette, glass & trim preservation',
-        m2: 'True gloss, satin & liquid-metal CMF reflections',
+        m2: 'Gloss, satin, matte & liquid-metal CMF lighting tuning',
         m3: 'Wrap Visualizer + Dealership Photo Studio in one',
-        m4: 'Designer-verified ~10 min delivery · Self-serve Web SaaS rolling out',
+        m4: 'Designer-verified ~10 min delivery · Self-serve roadmap open',
         tabSilver: 'Liquid Metallic GT Silver',
         tabGreen: 'Satin Olive + Bronze Wheels',
         tabStudio: 'Dealership Studio (Stock White)',
         dragHint: '← Drag slider (or press Arrow keys) to compare →',
         badgeBefore: 'BEFORE · Raw iPhone Lot Photo',
-        whoTitle: 'Not an AI Toy — Built to Close $3,500+ Wrap Jobs & Lift Car Sale Prices',
-        whoSub: 'While CarStudio ($41–$156/mo) and WrapConfigurator ($50/mo) charge separately, AutoCoat Studio combines both commercial workflows under one roof.',
+        capSilver: 'AI visual preview: 2025 Tesla Model 3 raw parking lot photo → Liquid Metallic GT Silver wrap style. Preserves vehicle silhouette, glass, headlights & parking lot context (visual preview only; actual film color varies with real lighting).',
+        whoTitle: 'Practical Commercial Visual Workflow for Wrap Shops, Dealers & Owners',
+        whoSub: 'Instead of paying separately for a dealership studio background tool and a wrap preview tool, AutoCoat Studio brings both workflows into one streamlined service.',
         use1Tag: 'WRAP & PPF SHOPS',
-        use1Title: 'Kill the "Let Me Think About It" Stall',
-        use1Body: 'Snap a photo of your walk-in client’s actual car and show 6–8 photorealistic wrap finishes with your shop watermark in ~10 minutes — closing $3,500–$6,000 installations on the spot.',
+        use1Title: 'Help Walk-In Clients Decide Faster',
+        use1Body: 'Snap a photo of your walk-in client’s actual car and show 6–8 realistic wrap finish previews with your shop watermark in ~10 minutes — reducing color hesitation during quotes.',
         use2Tag: 'USED CAR DEALERS & TURO',
-        use2Title: 'Turn Messy Lots Into Luxury Showrooms',
-        use2Body: 'Skip the $50k physical photo booth. Place inventory cars into a crisp architectural concrete studio with real overhead LED reflections and ground shadows.',
+        use2Title: 'Upgrade Cluttered Lots Into Clean Showrooms',
+        use2Body: 'No physical photo booth required. Place outdoor inventory cars into a clean architectural concrete studio with overhead LED reflections and grounded floor shadows.',
         use3Tag: 'CAR OWNERS',
-        use3Title: 'Spend $9.99 to Avoid a $4,000 Wrong Color',
-        use3Body: 'Stop guessing from a 3-inch swatch book. See 6–8 realistic wrap colors, satin finishes, and wheel/caliper combos on YOUR exact car before booking the shop.',
+        use3Title: 'Preview Full-Car Colors Before Booking a Wrap',
+        use3Body: 'Stop guessing from a tiny swatch book. Preview 6–8 popular wrap styles (Liquid Metallic Silver, Nardo Grey, Satin Olive, Midnight Purple) plus wheel/caliper combos on your own car photo first.',
         priceTitle: 'Simple Commercial Pricing (USD & CNY)',
-        priceSub: 'Designer-verified delivery today; wrap shops & dealers get 2 free custom renders on their own inventory car before subscribing.',
+        priceSub: 'Designer-verified delivery today; wrap shops & dealers get 2 free sample renders on their own inventory car before subscribing.',
         p1Tag: 'CAR OWNERS',
         p1Name: '6–8 Wrap Preview Pack',
         p1Price: '$9.99 <small>/ car (¥29.9 CN)</small>',
-        p1f1: '6–8 photorealistic wrap previews on your own car photo',
-        p1f2: 'Gloss, satin, matte, liquid-metal & color-shift finishes',
+        p1f1: '6–8 AI visual wrap previews on your own car photo',
+        p1f2: 'Gloss, satin, matte, liquid-metal & color-shift styles',
         p1f3: 'Optional forged wheel & brake caliper color matching',
         p1f4: 'High-res unwatermarked delivery within ~10 minutes',
         p1Btn: 'Order Owner Pack',
-        p2Tag: 'MOST POPULAR · SHOPS & DEALERS',
+        p2Tag: 'RECOMMENDED · SHOPS & DEALERS',
         p2Name: 'Wrap Shop & Dealer Monthly',
         p2Price: '$39 <small>/ mo (¥499 CN)</small>',
         p2f1: '100 commercial renders/mo (Wraps + Showroom Studio)',
-        p2f2: 'Custom shop logo watermark & client proposal export',
-        p2f3: '3M, Avery Dennison, Inozetek & KPMF finish presets',
-        p2f4: 'Priority queue + automatic upgrade to Self-Serve Web App',
+        p2f2: 'Optional custom shop logo watermark & proposal layout',
+        p2f3: 'Wide finish library (gloss, satin, matte & metallic styles)',
+        p2f4: 'Priority delivery queue + early access when self-serve web app launches',
         p2Btn: 'Claim 2 Free Shop Renders',
         p3Tag: 'HIGH-VOLUME LOTS & E-COM',
         p3Name: 'Dealer Pro / Custom Workflow',
@@ -485,17 +490,20 @@
         p3f3: 'Wheel, bodykit & aftermarket e-commerce studio shots',
         p3f4: '1-on-1 automotive designer CMF calibration support',
         p3Btn: 'Start Pro Trial',
-        orderEyebrow: 'ZERO-RISK PROOF · SEE IT ON YOUR OWN CAR FIRST',
+        orderEyebrow: 'FREE SAMPLE PROOF · JUDGE THE OUTPUT ON YOUR OWN CAR',
         orderTitle: 'Send 1 Photo of Your Car — Get 2 Commercial Renders Free',
-        orderSub: 'Wrap shops and car dealers: email or DM 1 raw snapshot of any car on your lot. We send back 1 photorealistic wrap mockup + 1 dealership studio shot so you judge the quality yourself.',
+        orderSub: 'Wrap shops and car dealers: email or DM 1 raw snapshot of any car on your lot. We send back 1 wrap style preview + 1 dealership studio swap so you can evaluate the quality yourself.',
         orderMailBtn: 'Email Your Car Photo',
+        copyEmailBtn: 'Copy weinx001@gmail.com',
         orderXBtn: 'DM on X @BKnightWeiX',
         step1T: '01 · Send 1 Raw Phone Snapshot',
         step1D: 'Front 3/4 or rear 3/4 daylight photo in any parking lot works cleanly.',
         step2T: '02 · Pick Finish or Studio Scene',
         step2D: 'e.g. Liquid Metallic Silver, Satin Olive Green, Nardo Grey, Luxury Concrete Studio.',
-        step3T: '03 · Receive Print-Ready Renders',
-        step3D: 'QA-checked by automotive designers for zero geometry warp or fake reflections.'
+        step3T: '03 · Receive Verified Previews in ~10 Min',
+        step3D: 'Checked by automotive designers for clean surface reflections & proportions (AI preview for visual reference; real film varies with lighting).',
+        disclaimer: 'Disclaimer: All showcase and delivered renders are AI-generated visual previews for color and presentation reference only; actual physical wrap film appearance varies by manufacturer batch and lighting. AutoCoat Studio is an independent service unaffiliated with any vehicle or vinyl film brand.',
+        footTool: 'AutoScale Blueprint Tool ↗'
       }
     };
 
@@ -522,6 +530,9 @@
     function applyLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = lang === 'en'
+        ? 'AutoCoat Studio — AI Car Wrap Preview & Dealership Showroom Studio'
+        : 'AutoCoat Studio 车影魔镜 — AI 汽车改色膜预览与展厅影棚精修';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.dataset.i18n;
         el.innerHTML = lang === 'en' ? (I18N.en[k] || zhCache[k]) : zhCache[k];
@@ -529,8 +540,21 @@
       document.getElementById('beforeImg').alt = lang === 'en'
         ? 'Original raw street snapshot of pearl white Tesla Model 3'
         : '2025款白色特斯拉 Model 3 路边停车场手机原图';
+      document.getElementById('compareBox').setAttribute('aria-label', lang === 'en'
+        ? 'Before and after vehicle comparison slider'
+        : '原车与 AI 精修效果对比滑块');
       applyMode(currentMode);
     }
+
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const btn = document.getElementById('copyEmailBtn');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('weinx001@gmail.com').then(() => {
+          btn.textContent = currentLang === 'en' ? 'Copied: weinx001@gmail.com' : '已复制 weinx001@gmail.com';
+          setTimeout(() => { btn.textContent = currentLang === 'en' ? I18N.en.copyEmailBtn : zhCache.copyEmailBtn; }, 2000);
+        }).catch(() => {});
+      }
+    });
 
     document.getElementById('langToggle').addEventListener('click', () => {
       applyLang(currentLang === 'zh' ? 'en' : 'zh');
